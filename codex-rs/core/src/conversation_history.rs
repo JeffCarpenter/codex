@@ -356,6 +356,7 @@ impl ConversationHistory {
                     call_id: call_id.clone(),
                     output: FunctionCallOutputPayload {
                         content: truncated,
+                        content_items: output.content_items.clone(),
                         success: output.success,
                     },
                 }
@@ -654,6 +655,7 @@ mod tests {
             output: FunctionCallOutputPayload {
                 content: long_output.clone(),
                 success: Some(true),
+                ..Default::default()
             },
         };
 

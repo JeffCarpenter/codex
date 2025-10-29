@@ -6,7 +6,7 @@ use codex_core::WireApi;
 use codex_core::built_in_model_providers;
 use codex_core::create_openrouter_provider;
 use codex_core::protocol::EventMsg;
-use codex_core::protocol::InputItem;
+use codex_protocol::user_input::UserInput;
 use codex_core::protocol::Op;
 use core_test_support::load_default_config_for_test;
 use core_test_support::skip_if_no_network;
@@ -243,7 +243,7 @@ async fn openrouter_sends_correct_request_format() {
 
     codex
         .submit(Op::UserInput {
-            items: vec![InputItem::Text {
+            items: vec![UserInput::Text {
                 text: "Hello".into(),
             }],
         })
@@ -314,7 +314,7 @@ async fn openrouter_includes_optional_headers_when_set() {
 
     codex
         .submit(Op::UserInput {
-            items: vec![InputItem::Text {
+            items: vec![UserInput::Text {
                 text: "Test".into(),
             }],
         })
@@ -383,7 +383,7 @@ async fn openrouter_works_without_optional_headers() {
 
     codex
         .submit(Op::UserInput {
-            items: vec![InputItem::Text {
+            items: vec![UserInput::Text {
                 text: "Test".into(),
             }],
         })

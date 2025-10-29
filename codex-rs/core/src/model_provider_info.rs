@@ -380,6 +380,7 @@ pub fn create_openrouter_provider() -> ModelProviderInfo {
         env_key_instructions: Some(
             "Get your OpenRouter API key from https://openrouter.ai/keys".into(),
         ),
+        experimental_bearer_token: None,
         wire_api: WireApi::Chat,
         query_params: None,
         http_headers: None,
@@ -653,7 +654,7 @@ env_http_headers = { "X-Example-Env-Header" = "EXAMPLE_ENV_VAR" }
             std::env::set_var("OPENROUTER_APP_TITLE", "Test App");
         }
 
-        let client = reqwest::Client::new();
+        let client = crate::default_client::create_client();
         let builder = client.post("https://example.com");
         let _builder = provider.apply_http_headers(builder);
 
