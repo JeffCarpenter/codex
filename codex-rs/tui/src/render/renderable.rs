@@ -240,6 +240,7 @@ impl<'a> FlexRenderable<'a> {
     ///
     /// Ref https://github.com/flutter/flutter/blob/3fd81edbf1e015221e143c92b2664f4371bdc04a/packages/flutter/lib/src/rendering/flex.dart#L1205-L1209
     fn allocate(&self, area: Rect) -> Vec<Rect> {
+
         let mut allocated_rects = Vec::with_capacity(self.children.len());
         let mut child_sizes = vec![0; self.children.len()];
         let mut allocated_size = 0;

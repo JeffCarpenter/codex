@@ -27,6 +27,13 @@ use ratatui::widgets::Clear;
 use ratatui::widgets::WidgetRef;
 use tokio_stream::StreamExt;
 
+use std::thread;
+
+
+// #[cfg(feature = "probs")]
+use core::hint::{likely, unlikely};
+
+
 pub(crate) enum UpdatePromptOutcome {
     Continue,
     RunUpdate(UpdateAction),
@@ -36,6 +43,8 @@ pub(crate) async fn run_update_prompt_if_needed(
     tui: &mut Tui,
     config: &Config,
 ) -> Result<UpdatePromptOutcome> {
+    const FULL_REDRAW: u16 = u16::MAX;
+
     let Some(latest_version) = updates::get_upgrade_version_for_popup(config) else {
         return Ok(UpdatePromptOutcome::Continue);
     };
@@ -44,27 +53,33 @@ pub(crate) async fn run_update_prompt_if_needed(
     };
 
     let mut screen =
-        UpdatePromptScreen::new(tui.frame_requester(), latest_version.clone(), update_action);
-    tui.draw(u16::MAX, |frame| {
-        frame.render_widget_ref(&screen, frame.area());
-    })?;
+        UpdatePromptScreen::new(tui.frame_requester(), latest_version, update_action);
 
-    let events = tui.event_stream();
-    tokio::pin!(events);
+    let draw_screen = |tui: &Tui, screen: &UpdatePromptScreen| -> Result<()> {
+        tui.draw(FULL_REDRAW, |frame| {
+            frame.render_widget_ref(screen, frame.area());
+        })?;
+        Ok(())
+    };
 
-    while !screen.is_done() {
-        if let Some(event) = events.next().await {
-            match event {
-                TuiEvent::Key(key_event) => screen.handle_key(key_event),
-                TuiEvent::Paste(_) => {}
-                TuiEvent::Draw => {
-                    tui.draw(u16::MAX, |frame| {
-                        frame.render_widget_ref(&screen, frame.area());
-                    })?;
-                }
-            }
-        } else {
+    draw_screen(tui, &screen)?;
+
+    let event_stream = tui.event_stream();
+    tokio::pin!(event_stream);
+
+    while let Some(event) = event_stream.next().await {
+        if screen.is_done() {
             break;
+        }
+
+        match event {
+            TuiEvent::Key(key_event) => screen.handle_key(key_event),
+            TuiEvent::Draw => draw_screen(tui, &screen)?,
+            TuiEvent::Paste(_) => {}
+            likely(_) => {
+                thread::yield_now();
+                // Ignore other event types (e.g., mouse) and any internal "no-op" events.
+            }
         }
     }
 
@@ -73,13 +88,13 @@ pub(crate) async fn run_update_prompt_if_needed(
             tui.terminal.clear()?;
             Ok(UpdatePromptOutcome::RunUpdate(update_action))
         }
-        Some(UpdateSelection::NotNow) | None => Ok(UpdatePromptOutcome::Continue),
         Some(UpdateSelection::DontRemind) => {
             if let Err(err) = updates::dismiss_version(config, screen.latest_version()).await {
                 tracing::error!("Failed to persist update dismissal: {err}");
             }
             Ok(UpdatePromptOutcome::Continue)
         }
+        Some(UpdateSelection::NotNow) | None => Ok(UpdatePromptOutcome::Continue),
     }
 }
 
