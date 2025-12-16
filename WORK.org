@@ -1,0 +1,17 @@
+#+title: Work Log
+#+author: Codex (GPT-5)
+
+* 2025-12-10
+** Added OpenRouter support
+- Exported =create_openrouter_provider= from =codex-core= to make the helper usable across crates.
+- Registered OpenRouter in =built_in_model_providers()= and implemented the full provider definition with env header support and documentation.
+- Extended =model_provider_info.rs= tests to cover OpenRouter configuration, env var handling, and TOML deserialization.
+- Added a new integration suite (=core/tests/suite/openrouter.rs=) to validate behavior end-to-end, including optional headers and mock chat completions.
+
+** Tooling
+- Ran =just fmt= after the Rust edits (warnings about =imports_granularity= are expected on stable).
+- Kicked off =cargo test -p codex-core openrouter=; initial run timed out while compiling dependencies, second attempt was interrupted by the user.
+
+** Next Steps
+- Re-run =cargo test -p codex-core openrouter= now that crates are built to confirm the new suite passes.
+- Before sending a final patchset, execute =just fix -p codex-core= to satisfy clippy/lint requirements per repo policy.
