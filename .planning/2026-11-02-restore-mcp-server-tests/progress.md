@@ -22,6 +22,12 @@
 - Initial push failed because `origin` points to unavailable `/mnt/c/Users/c_jef/code/forks/codex`.
 - User requested a real remote. Added `github` for verified writable fork `https://github.com/JeffCarpenter/codex.git`; selected new branch `restore-mcp-server-tests` to preserve the existing non-fast-forward `mcp` branch. Left `origin` and `upstream` unchanged.
 
+## WIP source publication completed
+
+- Source commit `90ff14736e` (`feat(mcp): restore server and tests`) was pushed to `https://github.com/JeffCarpenter/codex/tree/restore-mcp-server-tests`.
+- GitHub API confirmed remote SHA `90ff14736e133034d8220fadb07aa5b76f4da17a` matched local HEAD after the push.
+- Source snapshot includes the restored server/tests/docs, workspace and CLI wiring, and skills-config adaptation. No compilation/tests/release build succeeded; lockfile update remains pending.
+
 ## Next
 
-Complete the separate prerequisite in `disk-space-recovery.md`; then complete compatibility/testing, CLI validation, formatting/diff review, and release builds for CLI/app-server/MCP server. Push the explicitly authorized WIP source snapshot without claiming tests passed. `handoff.md` contains exact files, paths, logs and resume steps and supersedes earlier checkpoints.
+Complete the separate prerequisite in `disk-space-recovery.md`; then complete compatibility/testing, CLI validation, formatting/diff review, and release builds for CLI/app-server/MCP server. The authorized WIP source snapshot is published; continue validation without treating that publication as a test pass. `handoff.md` contains exact files, paths, logs and resume steps and supersedes earlier checkpoints.

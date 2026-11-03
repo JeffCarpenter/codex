@@ -19,7 +19,7 @@ Only workspace registration passed `cargo metadata --offline --no-deps`, before 
 
 1. [complete] Restore source/tests and workspace registration.
 2. [complete] Separate the machine-specific recovery note and push planning checkpoint commits `33ba8ccfb9` / `09b8883ee9` to `github/restore-mcp-server-tests` on `JeffCarpenter/codex`.
-3. [in progress] Commit/push the restored port itself as explicitly authorized WIP to the same branch. Preserve existing remote `mcp` history and leave broken local `origin` unchanged.
+3. [complete] Committed and pushed the restored port as WIP: `90ff14736e` on `github/restore-mcp-server-tests`. GitHub API confirmed the published SHA. Existing remote `mcp` history and local `origin` were preserved.
 4. [paused] Complete the separate prerequisite in `disk-space-recovery.md`; resolve/update the lockfile; compile and fix compatibility issues; pass all server unit/integration tests and validate CLI behavior; run formatting/diff checks and release builds for all three binaries.
 
 ## Resume

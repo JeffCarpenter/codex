@@ -70,7 +70,7 @@ All process IDs below are historical; verify ownership before signaling any futu
 
 ## Publication
 
-Planning-only commits `33ba8ccfb9` and `09b8883ee9` were pushed first. The user subsequently explicitly authorized committing and pushing the actual restored port as an unvalidated WIP, overriding the earlier tests-first commit restriction for this snapshot.
+Planning-only commits `33ba8ccfb9` and `09b8883ee9` were pushed first. The user subsequently explicitly authorized committing and pushing the actual restored port as an unvalidated WIP, overriding the earlier tests-first commit restriction for this snapshot. **Source commit `90ff14736e` (`feat(mcp): restore server and tests`) is now pushed to `github/restore-mcp-server-tests`; GitHub API confirmed its full SHA `90ff14736e133034d8220fadb07aa5b76f4da17a`.** The port source is no longer merely local/uncommitted; validation remains pending.
 
 - Added remote `github`: `https://github.com/JeffCarpenter/codex.git`; verified that the already-authenticated `JeffCarpenter` account has push permission.
 - Checkpoint destination: `github/restore-mcp-server-tests`. The remote branch was absent when checked. Local branch remains `mcp`.
