@@ -1,0 +1,25 @@
+# Progress
+
+## Source work completed
+
+- Created branch `mcp` from `15a4d55dc7`.
+- Restored `codex-rs/mcp-server/` (implementation, standalone binary, unit/integration tests, support crate, Bazel files) and interface docs from `531f3836a1^`.
+- Registered workspace member and dependencies in `codex-rs/Cargo.toml`.
+- Restored CLI dependency, subcommand/dispatch, remote-mode rejection, config forwarding and strict-config parse coverage in `codex-rs/cli/{Cargo.toml,src/main.rs}`.
+- Adapted `SkillsExtensionConfig` in `mcp-server/src/message_processor.rs`: added catalog-delta and omit-description settings; replaced orchestrator skill setting with cloud skill setting. Matched current app-server source.
+- Compared restored file blobs: only `message_processor.rs` differs from the restoration source. All restored tests remain unchanged.
+
+## Validation and interruption
+
+- Workspace registration passed `cargo metadata --offline --no-deps` before subsequent CLI/skills edits; this is not compilation validation.
+- MCP tests waited behind the old release build's package-cache lock and never compiled or executed.
+- Release build was fetching the V8 git submodule and did not finish.
+- Stopped both owned Cargo commands and V8 workers; verified exit. See the separate prerequisite in `disk-space-recovery.md` before restarting on that machine.
+- No successful compiler/test/formatting validation or completed release artifacts. Port source remains unstaged and uncommitted. Lockfile is unchanged and still needs updating.
+- User authorized a planning-only checkpoint commit/push; the port-source commit remains gated on passing tests.
+- Recovery details now live only in `disk-space-recovery.md`, explicitly scoped to `atuf`; port notes retain a cross-reference.
+- Publication blocker: `origin` points to unavailable `/mnt/c/Users/c_jef/code/forks/codex`; read-only remote lookup failed. No remotes changed.
+
+## Next
+
+Complete the separate prerequisite in `disk-space-recovery.md`; then complete compatibility/testing, CLI validation, formatting/diff review, and release builds for CLI/app-server/MCP server. Commit only after tests pass. `handoff.md` contains exact files, paths, logs and resume steps and supersedes earlier checkpoints.
