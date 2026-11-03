@@ -18,7 +18,7 @@ Only workspace registration passed `cargo metadata --offline --no-deps`, before 
 ## Remaining steps
 
 1. [complete] Restore source/tests and workspace registration.
-2. [complete] Separate the `atuf` recovery note and prepare the planning-only checkpoint. Commit/push authorized; push is blocked by the unavailable `origin` path (see `handoff.md`).
+2. [complete] Separate the `atuf` recovery note and prepare the planning-only checkpoint. Authorized publication destination: `github/restore-mcp-server-tests` on `JeffCarpenter/codex`; preserve existing remote `mcp` history and leave broken local `origin` unchanged (see `handoff.md`).
 3. [paused] Complete the separate machine prerequisite in `disk-space-recovery.md`; resolve/update the lockfile; compile and fix compatibility issues; pass all server unit/integration tests and validate CLI behavior; run formatting/diff checks and release builds for all three binaries.
 4. [pending] Review/stage intentional port source changes, then commit after tests pass.
 

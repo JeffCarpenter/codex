@@ -70,7 +70,13 @@ All process IDs below are historical; verify ownership before signaling any futu
 
 ## Planning checkpoint publication
 
-The user authorized a planning-only commit and push. Port source remains outside that commit until tests pass. `origin` is configured as `/mnt/c/Users/c_jef/code/forks/codex`, but that path is unavailable in this session and `git ls-remote --heads origin refs/heads/mcp` failed. A push requires a working, confirmed destination. Do not substitute the `upstream` OpenAI repository or change remotes without authorization.
+The user authorized a planning-only commit and push, then explicitly requested a real remote. Port source remains outside those commits until tests pass.
+
+- Added remote `github`: `https://github.com/JeffCarpenter/codex.git`; verified that the already-authenticated `JeffCarpenter` account has push permission.
+- Checkpoint destination: `github/restore-mcp-server-tests`. The remote branch was absent when checked. Local branch remains `mcp`.
+- Existing GitHub branch `mcp` is not an ancestor of this checkpoint; preserve it rather than force-pushing or rebasing the dirty working tree.
+- `origin` remains unchanged at unavailable `/mnt/c/Users/c_jef/code/forks/codex`. The OpenAI `upstream` remote is not the publication destination.
+- A planning-only push does not transfer the unstaged/untracked port implementation. Resume that work from this working tree until tests pass and its source is committed.
 
 ## Tooling and repository instructions
 

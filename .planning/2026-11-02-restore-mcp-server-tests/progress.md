@@ -18,7 +18,8 @@
 - No successful compiler/test/formatting validation or completed release artifacts. Port source remains unstaged and uncommitted. Lockfile is unchanged and still needs updating.
 - User authorized a planning-only checkpoint commit/push; the port-source commit remains gated on passing tests.
 - Recovery details now live only in `disk-space-recovery.md`, explicitly scoped to `atuf`; port notes retain a cross-reference.
-- Publication blocker: `origin` points to unavailable `/mnt/c/Users/c_jef/code/forks/codex`; read-only remote lookup failed. No remotes changed.
+- Initial push failed because `origin` points to unavailable `/mnt/c/Users/c_jef/code/forks/codex`.
+- User requested a real remote. Added `github` for verified writable fork `https://github.com/JeffCarpenter/codex.git`; selected new branch `restore-mcp-server-tests` to preserve the existing non-fast-forward `mcp` branch. Left `origin` and `upstream` unchanged.
 
 ## Next
 
