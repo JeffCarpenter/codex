@@ -7,4 +7,4 @@
 - Only metadata validation of workspace registration passed, before later CLI/skills edits. No compilation or tests have passed; further API changes may be needed.
 - Cargo.lock still needs updating. CLI behavior, formatting, build integration, and release binaries remain unvalidated.
 - Validation is paused pending the separate machine prerequisite in `disk-space-recovery.md`. Keep its machine-specific operational details out of these port notes.
-- Planning-only commit/push is authorized; port-source commit remains gated on passing tests. See `handoff.md` for the complete resume state.
+- Planning checkpoint was pushed first. The user's latest explicit instruction authorizes committing/pushing the actual untested port as WIP; it supersedes the earlier tests-first commit gate for this snapshot. Validation remains pending. See `handoff.md` for the complete resume state.

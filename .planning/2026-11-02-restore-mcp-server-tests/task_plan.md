@@ -1,8 +1,8 @@
 # Restore MCP server tests
 
-## Goal
+## Goal and latest authorization
 
-Restore MCP server and tests on branch `mcp`, produce release builds for CLI/app-server/MCP server, and commit port source ONLY after tests pass. The user separately authorized a planning-only checkpoint commit and push.
+Restore MCP server and tests on branch `mcp` and produce release builds for CLI/app-server/MCP server. The user initially required passing tests before commit, then explicitly authorized pushing the untested port itself: “idk what untested port code is there but we're pushing it”. Publish the restored source as WIP; this does not establish that it compiles or passes tests.
 
 ## Done (source changes only)
 
@@ -13,16 +13,16 @@ Restore MCP server and tests on branch `mcp`, produce release builds for CLI/app
 
 ## Validation boundary
 
-Only workspace registration passed `cargo metadata --offline --no-deps`, before later CLI/skills changes. Tests were queued behind the V8 dependency download and stopped before compilation. **The port is not compile-validated; no tests passed, no release build finished, and no port-source commit exists.** Cargo.lock still needs updating.
+Only workspace registration passed `cargo metadata --offline --no-deps`, before later CLI/skills changes. Tests waited behind the V8 download and stopped before compilation. **No compilation/tests or release build has succeeded.** Cargo.lock still needs updating. The WIP source publication is explicitly authorized despite those gaps.
 
 ## Remaining steps
 
 1. [complete] Restore source/tests and workspace registration.
-2. [complete] Separate the `atuf` recovery note and prepare the planning-only checkpoint. Authorized publication destination: `github/restore-mcp-server-tests` on `JeffCarpenter/codex`; preserve existing remote `mcp` history and leave broken local `origin` unchanged (see `handoff.md`).
-3. [paused] Complete the separate machine prerequisite in `disk-space-recovery.md`; resolve/update the lockfile; compile and fix compatibility issues; pass all server unit/integration tests and validate CLI behavior; run formatting/diff checks and release builds for all three binaries.
-4. [pending] Review/stage intentional port source changes, then commit after tests pass.
+2. [complete] Separate the machine-specific recovery note and push planning checkpoint commits `33ba8ccfb9` / `09b8883ee9` to `github/restore-mcp-server-tests` on `JeffCarpenter/codex`.
+3. [in progress] Commit/push the restored port itself as explicitly authorized WIP to the same branch. Preserve existing remote `mcp` history and leave broken local `origin` unchanged.
+4. [paused] Complete the separate prerequisite in `disk-space-recovery.md`; resolve/update the lockfile; compile and fix compatibility issues; pass all server unit/integration tests and validate CLI behavior; run formatting/diff checks and release builds for all three binaries.
 
 ## Resume
 
-Authoritative details: `/home/jeff/code/fork/codex/.planning/2026-11-02-restore-mcp-server-tests/handoff.md`.
-Disk recovery: `/home/jeff/code/fork/codex/.planning/2026-11-02-restore-mcp-server-tests/disk-space-recovery.md`.
+Port details: `/home/jeff/code/fork/codex/.planning/2026-11-02-restore-mcp-server-tests/handoff.md`.
+Separate machine prerequisite: `/home/jeff/code/fork/codex/.planning/2026-11-02-restore-mcp-server-tests/disk-space-recovery.md`.

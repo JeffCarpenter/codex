@@ -15,12 +15,13 @@
 - MCP tests waited behind the old release build's package-cache lock and never compiled or executed.
 - Release build was fetching the V8 git submodule and did not finish.
 - Stopped both owned Cargo commands and V8 workers; verified exit. See the separate prerequisite in `disk-space-recovery.md` before restarting on that machine.
-- No successful compiler/test/formatting validation or completed release artifacts. Port source remains unstaged and uncommitted. Lockfile is unchanged and still needs updating.
-- User authorized a planning-only checkpoint commit/push; the port-source commit remains gated on passing tests.
+- No successful compiler/test/formatting validation or completed release artifacts. Lockfile is unchanged and still needs updating.
+- Planning checkpoint commits `33ba8ccfb9` and `09b8883ee9` were pushed first.
+- User then explicitly authorized pushing the actual restored source despite pending tests. Publish it as WIP; the earlier tests-first commit gate is superseded for this snapshot only.
 - Recovery details now live only in `disk-space-recovery.md`, explicitly scoped to `atuf`; port notes retain a cross-reference.
 - Initial push failed because `origin` points to unavailable `/mnt/c/Users/c_jef/code/forks/codex`.
 - User requested a real remote. Added `github` for verified writable fork `https://github.com/JeffCarpenter/codex.git`; selected new branch `restore-mcp-server-tests` to preserve the existing non-fast-forward `mcp` branch. Left `origin` and `upstream` unchanged.
 
 ## Next
 
-Complete the separate prerequisite in `disk-space-recovery.md`; then complete compatibility/testing, CLI validation, formatting/diff review, and release builds for CLI/app-server/MCP server. Commit only after tests pass. `handoff.md` contains exact files, paths, logs and resume steps and supersedes earlier checkpoints.
+Complete the separate prerequisite in `disk-space-recovery.md`; then complete compatibility/testing, CLI validation, formatting/diff review, and release builds for CLI/app-server/MCP server. Push the explicitly authorized WIP source snapshot without claiming tests passed. `handoff.md` contains exact files, paths, logs and resume steps and supersedes earlier checkpoints.
